@@ -1,1 +1,30 @@
-<p>book-form works!</p>
+<h2>Lägg till en ny bok</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div>
+        <label for="title">Titel</label>
+        <input id="title" type="text" formControlName="title" />
+        @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+      <p>Titel måste fyllas i.</p>
+    }
+    </div>
+
+    <div>
+        <label for="author">Författare</label>
+        <input id="author" type="text" formControlName="author" />
+    @if (form.controls.author.touched && form.controls.author.hasError('required')) {
+        <p>Författare måste fyllas i.</p>
+    }
+    </div>
+
+    <div>
+        <label for="publicationDate">Publiceringsdatum</label>
+        <input id="publicationDate" type="date" formControlName="publicationDate" />
+        @if (form.controls.publicationDate.touched && form.controls.publicationDate.hasError('required')) {
+        <p>Publiceringsdatum måste fyllas i.</p>
+    }
+    </div>
+
+    <button type="submit">Spara</button>
+    <a routerLink="/">Avbryt</a>
+</form>
