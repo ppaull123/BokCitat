@@ -1,10 +1,11 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { BookService } from '../../services/book.service';
 import { Book } from '../../models/book';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-book-list',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './book-list.html',
   styleUrl: './book-list.css',
 })
