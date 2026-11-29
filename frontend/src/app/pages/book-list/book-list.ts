@@ -25,4 +25,5 @@ export class BookList implements OnInit {
       this.books.set(updatedBooks);
     });
   }
+
 }

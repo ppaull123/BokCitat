@@ -1,4 +1,8 @@
-<h2>Lägg till en ny bok</h2>
+@if (this.bookId) {
+  <h2>Redigera bok</h2>
+} @else {
+  <h2>Lägg till en ny bok</h2>
+}
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <div>

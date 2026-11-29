@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { BookService } from '../../services/book.service';
 
 @Component({
@@ -9,11 +9,12 @@ import { BookService } from '../../services/book.service';
   templateUrl: './book-form.html',
   styleUrl: './book-form.css',
 })
-export class BookForm {
+export class BookForm implements OnInit {
   private fb = inject(FormBuilder);
   private bookService = inject(BookService);
   private router = inject(Router);
-
+  private route = inject(ActivatedRoute);
+  bookId: number | null = null;
   form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(200)]],
     author: ['', [Validators.required, Validators.maxLength(100)]],
@@ -26,8 +27,26 @@ export class BookForm {
       return;
     }
 
-    this.bookService.createBook(this.form.getRawValue()).subscribe(() => {
-      this.router.navigate(['/']);
-    });
-  } 
+    const book = this.form.getRawValue();
+
+    if (this.bookId) {
+      this.bookService.updateBook(this.bookId, book).subscribe(() => {
+        this.router.navigate(['/']);
+      });
+    } else {
+      this.bookService.createBook(book).subscribe(() => {
+        this.router.navigate(['/']);
+      });
+    }
+  }
+
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.bookId = Number(id);
+      this.bookService.getBook(this.bookId).subscribe(book => {
+        this.form.patchValue(book);
+      });
+    }
+  }
 }
