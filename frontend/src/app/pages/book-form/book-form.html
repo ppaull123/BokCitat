@@ -1,4 +1,4 @@
-@if (this.bookId) {
+@if (bookId) {
   <h2>Redigera bok</h2>
 } @else {
   <h2>Lägg till en ny bok</h2>
@@ -29,6 +29,7 @@
     }
     </div>
 
-    <button type="submit">Spara</button>
+    <button type="submit" [disabled]="isSaving">
+      Spara</button>
     <a routerLink="/">Avbryt</a>
 </form>

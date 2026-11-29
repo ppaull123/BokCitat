@@ -15,6 +15,7 @@ export class BookForm implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   bookId: number | null = null;
+  isSaving = false;
   form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(200)]],
     author: ['', [Validators.required, Validators.maxLength(100)]],
@@ -29,6 +30,7 @@ export class BookForm implements OnInit {
 
     const book = this.form.getRawValue();
 
+    this.isSaving = true;
     if (this.bookId) {
       this.bookService.updateBook(this.bookId, book).subscribe(() => {
         this.router.navigate(['/']);
