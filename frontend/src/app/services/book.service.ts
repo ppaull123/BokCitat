@@ -18,4 +18,8 @@ export class BookService {
   createBook(book: Omit<Book, "id">): Observable<Book> {
     return this.http.post<Book>(this.url, book);
   }
+
+  deleteBook(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
 }

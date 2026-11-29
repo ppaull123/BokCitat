@@ -19,4 +19,10 @@ export class BookList implements OnInit {
     });
   }
 
+  deleteBook(id: number): void {
+    this.bookService.deleteBook(id).subscribe(() => {
+      const updatedBooks = this.books().filter(book => book.id !== id);
+      this.books.set(updatedBooks);
+    });
+  }
 }
