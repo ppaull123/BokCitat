@@ -12,10 +12,19 @@ import { RouterLink } from '@angular/router';
 export class BookList implements OnInit {
   private bookService = inject(BookService);
   books = signal<Book[]>([]);
+  isLoading = signal(true);
+  errorMessage = signal('');
 
   ngOnInit(): void {
-    this.bookService.getBooks().subscribe(data => {
-      this.books.set(data);
+    this.bookService.getBooks().subscribe({
+      next: data => {
+        this.books.set(data);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.errorMessage = signal('Ett fel uppstod vid laddning av böcker. Vänligen försök igen senare.');
+        this.isLoading.set(false);
+      }
     });
   }
 
