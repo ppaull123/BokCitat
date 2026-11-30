@@ -4,14 +4,14 @@ namespace Bokcitat.Api.Dto;
 
 public class BookRequest
 {
-    [Required(ErrorMessage = "Title is required.")]
-    [MaxLength(200, ErrorMessage = "Title cannot exceed 200 characters.")]
+    [Required(ErrorMessage = "Du måste ange en titel.")]
+    [MaxLength(200, ErrorMessage = "Titel får inte överstiga 200 tecken.")]
     public string Title { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Author is required.")]
-    [MaxLength(100, ErrorMessage = "Author cannot exceed 100 characters.")]
+    [Required(ErrorMessage = "Du måste ange en författare.")]
+    [MaxLength(100, ErrorMessage = "Författare får inte överstiga 100 tecken.")]
     public string Author { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Publication date is required.")]
+    [Required(ErrorMessage = "Publiceringsdatum är obligatoriskt.")]
     public DateOnly? PublicationDate { get; set; }
 }
