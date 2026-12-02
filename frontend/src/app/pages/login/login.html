@@ -1,0 +1,36 @@
+<h2 class="text-center mb-2">Välkommen tillbaka</h2>
+<p class="text-center mb-4 mt-0">Logga in för att hantera din bokhylla.</p>
+<div class="d-flex flex-row justify-content-center align-items-center">
+    <div class="card p-4 py-5" style="width: 400px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <div class="input-group mb-3">
+                    <span class="input-group-text bg-transparent border-end-0 px-1">
+                        <i class="fa-regular fa-user"></i>
+                    </span>
+                    <input type="text" class="form-control border-start-0 px-2" placeholder="Användarnamn"
+                        formControlName="username">
+                </div>
+            </div>
+            <div class="mb-3">
+                <div class="input-group mb-3">
+                    <span class="input-group-text bg-transparent border-end-0 px-1">
+                        <i class="fa-solid fa-key"></i>
+                    </span>
+                    <input type="password" class="form-control border-start-0 px-2" placeholder="Lösenord"
+                        formControlName="password">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fa-solid fa-arrow-right-to-bracket pe-2"></i>Logga in</button>
+        </form>
+
+        @if (errorMessage()) {
+        <div class="alert alert-danger mt-3">{{ errorMessage() }}</div>
+        }
+    </div>
+
+</div>
+<p class="text-center mt-2">
+    Inget konto? <a routerLink="/register">Registrera dig</a>
+</p>
