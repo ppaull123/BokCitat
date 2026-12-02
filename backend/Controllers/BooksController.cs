@@ -4,6 +4,7 @@ using Bokcitat.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace Bokcitat.Api.Controllers;
 
@@ -14,7 +15,7 @@ public class BooksController : ControllerBase
 {
     private readonly AppDbContext _context;
 
-    public BooksController (AppDbContext context)
+    public BooksController(AppDbContext context)
     {
         _context = context;
     }
@@ -22,13 +23,15 @@ public class BooksController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Book>>> GetBooks()
     {
-        return await _context.Books.ToListAsync();
+        var userId = GetUserId();
+        return await _context.Books.Where(b => b.UserId == userId).ToListAsync();
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<Book>> GetBook(int id)
     {
-        var book = await _context.Books.FindAsync(id);
+        var userId = GetUserId();
+        var book = await _context.Books.FirstOrDefaultAsync(b => b.Id == id && b.UserId == userId);
 
         if (book == null)
         {
@@ -43,6 +46,7 @@ public class BooksController : ControllerBase
     {
         var book = new Book
         {
+            UserId = GetUserId(),
             Title = request.Title,
             Author = request.Author,
             PublicationDate = request.PublicationDate!.Value
@@ -57,7 +61,8 @@ public class BooksController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult> UpdateBook(int id, BookRequest request)
     {
-        var book = await _context.Books.FindAsync(id);
+        var userId = GetUserId();
+        var book = await _context.Books.FirstOrDefaultAsync(b => b.Id == id && b.UserId == userId);
 
         if (book == null)
         {
@@ -76,7 +81,8 @@ public class BooksController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteBook(int id)
     {
-        var book = await _context.Books.FindAsync(id);
+        var userId = GetUserId();
+        var book = await _context.Books.FirstOrDefaultAsync(b => b.Id == id && b.UserId == userId);
 
         if (book == null)
         {
@@ -87,5 +93,11 @@ public class BooksController : ControllerBase
         await _context.SaveChangesAsync();
 
         return NoContent();
+    }
+
+
+    private int GetUserId()
+    {
+        return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     }
 }
