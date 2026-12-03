@@ -63,7 +63,7 @@ public class AuthController : ControllerBase
         {
             return Unauthorized("Felaktigt användarnamn eller lösenord.");
         }
-        return Ok(new { token = CreateToken(user) });
+        return Ok(new { token = CreateToken(user), username = user.Username });
 
     }
 

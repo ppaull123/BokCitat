@@ -15,10 +15,11 @@ export class AuthService {
   }
 
   login(username: string, password: string) {
-    return this.http.post(`${this.url}/login`, { username, password })
+    return this.http.post<{ token: string; username: string }>(`${this.url}/login`, { username, password })
       .pipe(
-        tap((response: any) => {
+        tap(response => {
           localStorage.setItem('token', response.token);
+          localStorage.setItem('username', response.username);
         })
       );
   }
@@ -27,8 +28,13 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 
+  getUsername(): string | null {
+    return localStorage.getItem('username');
+  }
+
   logout(): void {
     localStorage.removeItem('token');
+    localStorage.removeItem('username');
   }
 
 }
