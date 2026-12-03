@@ -45,6 +45,18 @@ public class AuthController : ControllerBase
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
 
+        var startQuotes = new List<Quote>
+        {
+            new Quote { Text = "En läsare lever tusen liv innan han dör. Den som aldrig läser lever bara ett.", Author = "George R.R. Martin", UserId = user.Id },
+            new Quote { Text = "Livet är som att cykla. För att hålla balansen måste du fortsätta framåt.", Author = "Albert Einstein", UserId = user.Id },
+            new Quote { Text = "Mörker kan inte driva ut mörker, bara ljus kan göra det. Hat kan inte driva ut hat, bara kärlek kan göra det.", Author = "Martin Luther King Jr.", UserId = user.Id },
+            new Quote { Text = "Utbildning är det mäktigaste vapnet du kan använda för att förändra världen.", Author = "Nelson Mandela", UserId = user.Id },
+            new Quote { Text = "Du måste vara den förändring du vill se i världen.", Author = "Mahatma Gandhi", UserId = user.Id }
+        };
+
+        _context.Quotes.AddRange(startQuotes);
+        await _context.SaveChangesAsync();
+
         return Ok();
     }
 
