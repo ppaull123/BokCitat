@@ -1,7 +1,9 @@
 <h2 class="text-center mb-2">Skapa konto</h2>
-<p class="text-center mb-4 mt-0">Registrera dig och logga sedan in.</p>
+<p class="text-center mb-4 mt-0" id="register-instruction">
+    Registrera dig och logga sedan in.
+</p>
 <div class="d-flex flex-row justify-content-center align-items-center">
-    <div class="card p-4 py-5" style="width: 400px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+    <div class="card p-4 py-4" style="width: 400px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
             <div class="mb-3">
                 <div class="input-group mb-3">
@@ -28,17 +30,20 @@
                         formControlName="confirmPassword">
                 </div>
             </div>
-            <button type="submit" class="btn btn-primary w-100">
-                <i class="fa-solid fa-user-plus pe-2"></i>Registrera dig
+            @if (errorMessage()) {
+            <p class="text-danger small mt-3 mb-1">
+                <i class="fa-solid fa-circle-exclamation me-1"></i>{{ errorMessage() }}
+            </p>
+            }
+
+            <button type="submit" class="btn btn-brand w-100">
+                <i class="fa-solid fa-user-plus fa-sm pe-2"></i> Registrera dig
             </button>
         </form>
 
-        @if (errorMessage()) {
-        <div class="alert alert-danger mt-3">{{ errorMessage() }}</div>
-        }
     </div>
 
 </div>
-<p class="text-center mt-2">
+<p class="text-center mt-2" id="register-link">
     Har du redan ett konto? <a routerLink="/login">Logga in</a>
 </p>

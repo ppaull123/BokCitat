@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+    --bs-body-bg: #F8F3EA;
+    --bs-body-color: #2B2118;
+    --bs-border-color: #E5DCCD;
+    --bs-body-font-family: "Work Sans", system-ui, sans-serif;
+    --bs-link-color-rgb: 31, 81, 52;
+    --bs-link-hover-color-rgb: 20, 60, 38;
+}

@@ -1,0 +1,47 @@
+.bok {
+    display: inline-block;
+    width: 2px;
+    margin-left: 1px;
+    background-color: #000;
+}
+
+.bok-1 {
+    height: 16px;
+    margin-left: 0;
+}
+
+.bok-2 {
+    height: 12px;
+}
+
+.bok-3 {
+    height: 15px;
+}
+
+.bok-4 {
+    height: 16px;
+    margin-left: 3px;
+    transform: rotate(165deg);
+}
+
+.navbar .nav-link {
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    font-weight: 500;
+    color: #5C5046;
+}
+
+.navbar .nav-link:hover {
+    background-color: #EFE6D8;
+    color: #2B2118;
+}
+
+.navbar .nav-link.active {
+    background-color: #EFE6D8;
+    color: #2B2118;
+}
+
+.navbar .nav-link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 1px rgba(34, 90, 50, 0.25);
+}
