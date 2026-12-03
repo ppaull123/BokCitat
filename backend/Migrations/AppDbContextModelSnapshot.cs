@@ -42,6 +42,28 @@ namespace Bokcitat.Api.Migrations
                     b.ToTable("Books");
                 });
 
+            modelBuilder.Entity("Bokcitat.Api.Models.Quote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Author")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Quotes");
+                });
+
             modelBuilder.Entity("Bokcitat.Api.Models.User", b =>
                 {
                     b.Property<int>("Id")
