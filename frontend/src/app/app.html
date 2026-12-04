@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-md border-bottom">
   <div class="container">
 
-    <a class="navbar-brand" routerLink="/">
+    <a class="navbar-brand" routerLink="/" (click)="closeMenu()">
       <span class="bok bok-1"></span>
       <span class="bok bok-2"></span>
       <span class="bok bok-3"></span>
@@ -9,21 +9,22 @@
       BokCitat
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-      aria-controls="mainNav" aria-expanded="false" aria-label="Visa meny">
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()" aria-label="Visa meny">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse" id="mainNav">
+    <div class="collapse navbar-collapse" id="mainNav" [class.show]="isMenuOpen()">
 
       <ul class="navbar-nav mx-auto align-items-md-center">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
             <i class="fa-solid fa-book-open me-1"></i>Böcker
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/quotes" routerLinkActive="active">
+          <a class="nav-link" routerLink="/quotes" routerLinkActive="active" (click)="closeMenu()">
             <i class="fa-solid fa-quote-left me-1"></i>Mina citat
           </a>
         </li>
@@ -35,10 +36,10 @@
         <li class="nav-item">
           @if (isLoggedIn()) {
           <button class="nav-link btn btn-link" (click)="logout()">
-            <i class="fa-solid fa-right-from-bracket me-1"></i>Logga ut <span class="fa-xs ms-1">({{ getUsername() }})</span>
+            <i class="fa-solid fa-right-from-bracket me-1"></i>Logga ut <span class="small ms-1">({{ getUsername() }})</span>
           </button>
           } @else {
-          <a class="nav-link" routerLink="/login" routerLinkActive="active">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active" (click)="closeMenu()">
             <i class="fa-solid fa-right-to-bracket me-1"></i>Logga in
           </a>
           }

@@ -12,6 +12,8 @@ export class App {
   private authService  = inject(AuthService);
   private router = inject(Router);
 
+  isMenuOpen = signal(false);
+
   isLoggedIn(): boolean {
     return !!this.authService.getToken();
   }
@@ -23,5 +25,14 @@ export class App {
   logout(): void {
     this.authService.logout();
     this.router.navigate(['/login']);
+    this.closeMenu();
+  }
+
+  toggleMenu(): void {
+    this.isMenuOpen.set(!this.isMenuOpen());
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen.set(false);
   }
 }
