@@ -1,7 +1,7 @@
 <div class="row justify-content-center py-4">
   <div class="col-12 col-md-8 col-lg-6">
 
-    <a routerLink="/quotes" class=" text-decoration-none small">
+    <a routerLink="/quotes" class="text-decoration-none small">
       <i class="fa-solid fa-arrow-left me-1"></i>Tillbaka
     </a>
 
@@ -9,35 +9,36 @@
       @if (quoteId) { Redigera citat } @else { Nytt citat }
     </h1>
 
-    <div class="card shadow-sm quote-form-card">
+    <div class="card shadow-sm">
       <div class="card-body p-4">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
           <div class="mb-4">
-            <label for="text" class="form-label small text-secondary">Citat</label>
+            <label for="text" class="form-label small">Citat</label>
             <textarea id="text" class="form-control" rows="4" formControlName="text"
               [class.is-invalid]="form.controls.text.touched && form.controls.text.invalid"></textarea>
             @if (form.controls.text.hasError('required')) {
-              <div class="invalid-feedback">Du måste ange ett citat.</div>
+            <div class="invalid-feedback">Du måste ange ett citat.</div>
             }
             @if (form.controls.text.hasError('maxlength')) {
-              <div class="invalid-feedback">Citatet får vara högst 500 tecken.</div>
+            <div class="invalid-feedback">Citatet får vara högst 500 tecken.</div>
             }
           </div>
 
           <div class="mb-4">
-            <label for="author" class="form-label small text-secondary">Vem sa det?</label>
+            <label for="author" class="form-label small">Vem sa det?</label>
             <input id="author" type="text" class="form-control" formControlName="author"
               [class.is-invalid]="form.controls.author.touched && form.controls.author.invalid">
             @if (form.controls.author.hasError('required')) {
-              <div class="invalid-feedback">Du måste ange en författare.</div>
+            <div class="invalid-feedback">Du måste ange en författare.</div>
             }
             @if (form.controls.author.hasError('maxlength')) {
-              <div class="invalid-feedback">Författaren får vara högst 100 tecken.</div>
+            <div class="invalid-feedback">Författaren får vara högst 100 tecken.</div>
             }
           </div>
 
           <button type="submit" class="btn btn-brand w-100" [disabled]="isSaving">
+            <i class="fa-regular fa-floppy-disk me-1"></i>
             @if (quoteId) { Spara ändringar } @else { Spara citat }
           </button>
 

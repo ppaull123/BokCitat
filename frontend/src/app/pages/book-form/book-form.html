@@ -1,7 +1,7 @@
 <div class="row justify-content-center py-4">
   <div class="col-12 col-md-8 col-lg-6">
 
-    <a routerLink="/" class=" text-decoration-none small">
+    <a routerLink="/" class="text-decoration-none small">
       <i class="fa-solid fa-arrow-left me-1"></i>Tillbaka
     </a>
 
@@ -10,43 +10,45 @@
     </h1>
 
     <div class="card shadow-sm">
-      <div class="card-body p-4" id="book-form">
+      <div class="card-body p-4">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
           <div class="mb-4">
-            <label for="title" class="form-label small text-secondary m-0">Titel</label>
+            <label for="title" class="form-label small m-0">Titel</label>
             <input id="title" type="text" class="form-control form-control-lg" formControlName="title"
               [class.is-invalid]="form.controls.title.touched && form.controls.title.invalid">
             @if (form.controls.title.touched && form.controls.title.hasError('required')) {
-              <div class="invalid-feedback">Titel måste fyllas i.</div>
+            <div class="invalid-feedback">Titel måste fyllas i.</div>
             }
             @if (form.controls.title.hasError('maxlength')) {
-              <div class="invalid-feedback">Titeln får vara högst 200 tecken.</div>
+            <div class="invalid-feedback">Titeln får vara högst 200 tecken.</div>
             }
           </div>
 
           <div class="mb-4">
-            <label for="author" class="form-label small text-secondary m-0">Författare</label>
+            <label for="author" class="form-label small m-0">Författare</label>
             <input id="author" type="text" class="form-control form-control-lg" formControlName="author"
               [class.is-invalid]="form.controls.author.touched && form.controls.author.invalid">
             @if (form.controls.author.touched && form.controls.author.hasError('required')) {
-              <div class="invalid-feedback">Författare måste fyllas i.</div>
+            <div class="invalid-feedback">Författare måste fyllas i.</div>
             }
             @if (form.controls.author.hasError('maxlength')) {
-              <div class="invalid-feedback">Författaren får vara högst 100 tecken.</div>
+            <div class="invalid-feedback">Författaren får vara högst 100 tecken.</div>
             }
           </div>
 
           <div class="mb-4">
-            <label for="publicationDate" class="form-label small text-secondary m-0">Publiceringsdatum</label>
-            <input id="publicationDate" type="date" class="form-control form-control-lg" formControlName="publicationDate"
+            <label for="publicationDate" class="form-label small m-0">Publiceringsdatum</label>
+            <input id="publicationDate" type="date" class="form-control form-control-lg"
+              formControlName="publicationDate"
               [class.is-invalid]="form.controls.publicationDate.touched && form.controls.publicationDate.invalid">
             @if (form.controls.publicationDate.touched && form.controls.publicationDate.hasError('required')) {
-              <div class="invalid-feedback">Publiceringsdatum måste fyllas i.</div>
+            <div class="invalid-feedback">Publiceringsdatum måste fyllas i.</div>
             }
           </div>
 
           <button type="submit" class="btn btn-brand btn-lg w-100" [disabled]="isSaving">
+            <i class="fa-regular fa-floppy-disk me-1"></i>
             @if (bookId) { Spara ändringar } @else { Spara bok }
           </button>
 
