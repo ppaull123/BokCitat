@@ -1,4 +1,4 @@
-<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 pb-3 mb-4 border-bottom ">
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 pb-3 mb-4 border-bottom">
   <div>
     <h1 class="mb-1 mt-5">Alla böcker</h1>
   </div>
@@ -8,7 +8,7 @@
 </div>
 
 @if (isLoading()) {
-<p class="text-secondary">Laddar böcker...</p>
+<p class="text-body-secondary">Laddar böcker...</p>
 } @else if (errorMessage()) {
 <p class="text-danger">{{ errorMessage() }}</p>
 } @else {
@@ -18,14 +18,14 @@
     <i class="fa-solid fa-book-bookmark fs-4"></i>
     <div>
       <h5 class="mb-1">{{ book.title }}</h5>
-      <span class="text-secondary">{{ book.author }}</span>
-      <span class="text-secondary ms-2 text-nowrap">
+      <span class="text-body-secondary">{{ book.author }}</span>
+      <span class="text-body-secondary ms-2 text-nowrap">
         <i class="fa-regular fa-calendar"></i> {{ book.publicationDate }}
       </span>
     </div>
   </div>
   <div class="d-flex gap-2 flex-shrink-0">
-    <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/books', book.id, 'edit']">
+    <a class="btn btn-edit btn-sm" [routerLink]="['/books', book.id, 'edit']">
       <i class="fa-solid fa-pen"></i> Redigera
     </a>
     <button class="btn btn-delete btn-sm" (click)="deleteBook(book.id)">
@@ -34,6 +34,6 @@
   </div>
 </div>
 } @empty {
-<p class="text-secondary text-center">Inga böcker ännu. Lägg till din första bok!</p>
+<p class="text-body-secondary text-center">Inga böcker ännu. Lägg till din första bok!</p>
 }
 }

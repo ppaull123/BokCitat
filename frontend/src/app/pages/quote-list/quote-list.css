@@ -5,10 +5,10 @@
 }
 
 .collections {
-  color: #A0522D;
+  color: var(--app-accent);
   letter-spacing: 0.1em;
 }
 
-.card {
-    background-color: #FEFBF6;
+.fa-quote-left {
+  color: var(--app-accent);
 }

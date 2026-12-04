@@ -1,23 +1,52 @@
 :root {
-    --bs-body-bg: #F8F3EA;
-    --bs-body-color: #2B2118;
-    --bs-border-color: #E5DCCD;
+    --app-bg: #F8F3EA;
+    --app-surface: #FDFAF5;
+    --app-input-bg: #FFFDF9;
+    --app-border: #E5DCCD;
+    --app-text: #2B2118;
+    --app-muted: #5C5046;
+    --app-brand: #225A32;
+    --app-brand-hover: #1B4828;
+    --app-brand-text: #FFFFFF;
+    --app-accent: #A0522D;
+    --app-nav-bg: #FAF4EA;
+    --app-nav-active: #EFE6D8;
+    --app-focus-ring: rgba(34, 90, 50, 0.15);
+    --app-edit: #2B2118;
+    --app-danger: #BA2B28;
+    --app-danger-hover: #9E2421;
+    --app-danger-text: #FFFFFF;
+    --app-logo: #2B2118;
+
+    --bs-body-bg: var(--app-bg);
+    --bs-body-color: var(--app-text);
+    --bs-border-color: var(--app-border);
+    --bs-secondary-color: var(--app-muted);
     --bs-body-font-family: "Work Sans", system-ui, sans-serif;
-    --bs-link-color-rgb: 31, 81, 52;
-    --bs-link-hover-color-rgb: 20, 60, 38;
+    --bs-link-color-rgb: 34, 90, 50;
+    --bs-link-hover-color-rgb: 27, 72, 40;
 }
 
-.btn-brand {
-    --bs-btn-color: #fff;
-    --bs-btn-bg: #225A32;
-    --bs-btn-border-color: #225A32;
-    --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: #1B4828;
-    --bs-btn-hover-border-color: #1B4828;
-    --bs-btn-active-bg: #163B21;
-    --bs-btn-disabled-bg: #225A32;
-    --bs-btn-disabled-border-color: #225A32;
-    font-weight: 600;
+[data-bs-theme="dark"] {
+    --app-bg: #1B150F;
+    --app-surface: #282019;
+    --app-input-bg: #2A231D;
+    --app-border: #3A322B;
+    --app-text: #ECE7DD;
+    --app-muted: #A69D91;
+    --app-brand: #6FB07D;
+    --app-brand-hover: #82BF90;
+    --app-brand-text: #1B150F;
+    --app-accent: #E8A869;
+    --app-nav-bg: #1B150F;
+    --app-nav-active: #362C24;
+    --app-focus-ring: rgba(111, 176, 125, 0.25);
+    --app-edit: #ECE7DD;
+    --app-danger-text: #ECE7DD;
+    --app-logo: #6FB07D;
+
+    --bs-link-color-rgb: 111, 176, 125;
+    --bs-link-hover-color-rgb: 130, 191, 144;
 }
 
 h1,
@@ -31,26 +60,92 @@ h6,
 }
 
 .card {
-    --bs-card-bg: #FDFAF5;
-    --bs-card-border-color: #E5DCCD;
+    --bs-card-bg: var(--app-surface);
+    --bs-card-border-color: var(--app-border);
+    color: var(--app-text);
 }
 
 .form-control {
-    background-color: #FFFDF9;
-    border-color: #E5DCCD;
+    background-color: var(--app-input-bg);
+    border-color: var(--app-border);
+    color: var(--app-text);
 }
 
 .form-control:focus {
-    background-color: #FFFDF9;
-    border-color: #225A32;
-    box-shadow: 0 0 0 0.2rem rgba(34, 90, 50, 0.15);
+    background-color: var(--app-input-bg);
+    border-color: var(--app-brand);
+    color: var(--app-text);
+    box-shadow: none;
+}
+
+.input-group-text {
+    color: var(--app-muted);
 }
 
 .form-label {
     font-weight: 500;
-    color: #5c5046;
+    color: var(--app-muted);
 }
 
-a {
-    color: #225A32;
+.btn-brand {
+    --bs-btn-color: var(--app-brand-text);
+    --bs-btn-bg: var(--app-brand);
+    --bs-btn-border-color: var(--app-brand);
+    --bs-btn-hover-color: var(--app-brand-text);
+    --bs-btn-hover-bg: var(--app-brand-hover);
+    --bs-btn-hover-border-color: var(--app-brand-hover);
+    --bs-btn-active-color: var(--app-brand-text);
+    --bs-btn-active-bg: var(--app-brand-hover);
+    --bs-btn-active-border-color: var(--app-brand-hover);
+    --bs-btn-disabled-color: var(--app-brand-text);
+    --bs-btn-disabled-bg: var(--app-brand);
+    --bs-btn-disabled-border-color: var(--app-brand);
+    font-weight: 600;
+}
+
+.btn-edit {
+    --bs-btn-color: var(--app-edit);
+    --bs-btn-border-color: var(--app-edit);
+    --bs-btn-hover-color: var(--app-bg);
+    --bs-btn-hover-bg: var(--app-edit);
+    --bs-btn-hover-border-color: var(--app-edit);
+    --bs-btn-active-color: var(--app-bg);
+    --bs-btn-active-bg: var(--app-edit);
+    --bs-btn-active-border-color: var(--app-edit);
+}
+
+.btn-delete {
+    --bs-btn-color: var(--app-danger-text);
+    --bs-btn-bg: var(--app-danger);
+    --bs-btn-border-color: var(--app-danger);
+    --bs-btn-hover-color: var(--app-danger-text);
+    --bs-btn-hover-bg: var(--app-danger-hover);
+    --bs-btn-hover-border-color: var(--app-danger-hover);
+    --bs-btn-active-color: var(--app-danger-text);
+    --bs-btn-active-bg: var(--app-danger-hover);
+    --bs-btn-active-border-color: var(--app-danger-hover);
+}
+
+.input-group {
+    border: 1px solid var(--app-border);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--app-input-bg);
+}
+
+.input-group>.input-group-text,
+.input-group>.form-control {
+    border: none;
+    background-color: transparent;
+}
+
+.input-group>.input-group-text {
+    padding-right: 0;
+}
+
+.input-group:focus-within {
+    border-color: var(--app-brand);
+}
+
+.input-group:has(.is-invalid) {
+    border-color: var(--bs-form-invalid-border-color);
 }

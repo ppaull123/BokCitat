@@ -1,28 +1,14 @@
-.card {
-    --bs-card-bg: #FDFAF5;
-}
-
-.form-control,
-.input-group-text {
-
-    background-color: #FDFAF5;
-}
-
-a {
-    color: #225A32;
-}
-
 #register-link {
     padding-top: 1rem;
     font-size: 0.9rem;
-    color: #706052;
+    color: var(--app-muted);
 }
 
 #login-instruction {
     font-size: 0.9rem;
-    color: #706052;
+    color: var(--app-muted);
 }
 
 i:not(.fa-arrow-right-to-bracket) {
-    color: #706052;
+    color: var(--app-muted);
 }
