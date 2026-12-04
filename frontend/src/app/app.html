@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md border-bottom">
+<nav class="navbar navbar-expand-md border-bottom sticky-top py-2">
   <div class="container">
 
     <a class="navbar-brand" routerLink="/" (click)="closeMenu()">
@@ -9,13 +9,23 @@
       BokCitat
     </a>
 
-    <button class="navbar-toggler" type="button" (click)="toggleMenu()"
-      [attr.aria-expanded]="isMenuOpen()" aria-label="Visa meny">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <div class="d-flex align-items-center gap-2 order-md-last">
+      <button class="btn btn-link nav-link" type="button" (click)="toggleTheme()"
+        [attr.aria-label]="theme() === 'light' ? 'Byt till mörkt tema' : 'Byt till ljust tema'">
+        @if (theme() === 'light') {
+        <i class="fa-regular fa-moon"></i>
+        } @else {
+        <i class="fa-regular fa-sun"></i>
+        }
+      </button>
+
+      <button class="navbar-toggler" type="button" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen()"
+        aria-label="Visa meny">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
 
     <div class="collapse navbar-collapse" id="mainNav" [class.show]="isMenuOpen()">
-
       <ul class="navbar-nav mx-auto align-items-md-center">
         <li class="nav-item">
           <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
@@ -36,7 +46,8 @@
         <li class="nav-item">
           @if (isLoggedIn()) {
           <button class="nav-link btn btn-link" (click)="logout()">
-            <i class="fa-solid fa-right-from-bracket me-1"></i>Logga ut <span class="small ms-1">({{ getUsername() }})</span>
+            <i class="fa-solid fa-right-from-bracket me-1"></i>Logga ut
+            <span class="small ms-1">({{ getUsername() }})</span>
           </button>
           } @else {
           <a class="nav-link" routerLink="/login" routerLinkActive="active" (click)="closeMenu()">
@@ -45,12 +56,8 @@
           }
         </li>
       </ul>
-
-      <button class="btn btn-link nav-link" type="button" aria-label="Byt tema">
-        <i class="fa-regular fa-moon"></i>
-      </button>
-
     </div>
+
   </div>
 </nav>
 

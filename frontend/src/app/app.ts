@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, effect } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './services/auth.service';
 
@@ -9,10 +9,14 @@ import { AuthService } from './services/auth.service';
   styleUrl: './app.css'
 })
 export class App {
-  private authService  = inject(AuthService);
+  private authService = inject(AuthService);
   private router = inject(Router);
 
   isMenuOpen = signal(false);
+
+  theme = signal<'light' | 'dark'>(
+    (localStorage.getItem('theme') as 'light' | 'dark') ?? 'light'
+  );
 
   isLoggedIn(): boolean {
     return !!this.authService.getToken();
@@ -34,5 +38,16 @@ export class App {
 
   closeMenu(): void {
     this.isMenuOpen.set(false);
+  }
+
+  constructor() {
+    effect(() => {
+      document.documentElement.setAttribute('data-bs-theme', this.theme());
+      localStorage.setItem('theme', this.theme());
+    });
+  }
+
+  toggleTheme(): void {
+    this.theme.set(this.theme() === 'light' ? 'dark' : 'light');
   }
 }
