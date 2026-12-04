@@ -1,0 +1,14 @@
+.quote-text {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.collections {
+  color: #A0522D;
+  letter-spacing: 0.1em;
+}
+
+.card {
+    background-color: #FEFBF6;
+}

@@ -1,13 +1,6 @@
-.btn-brand {
-    background-color: #225A32;
-    color: #fff;
-}
-
 a {
     color: #225A32;
 }
-
-
 
 .card {
     --bs-card-bg: #FDFAF5;
@@ -24,15 +17,6 @@ a {
     color: #5C5046;
 }
 
-.btn-brand {
-    --bs-btn-color: #fff;
-    --bs-btn-bg: #225A32;
-    --bs-btn-border-color: #225A32;
-    --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: #1B4828;
-    --bs-btn-hover-border-color: #1B4828;
-    --bs-btn-active-bg: #163B21;
-    --bs-btn-disabled-bg: #225A32;
-    --bs-btn-disabled-border-color: #225A32;
-    font-weight: 600;
+.book-form {
+    background-color: #FDFAF5;
 }

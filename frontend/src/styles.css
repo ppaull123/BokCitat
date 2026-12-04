@@ -6,3 +6,51 @@
     --bs-link-color-rgb: 31, 81, 52;
     --bs-link-hover-color-rgb: 20, 60, 38;
 }
+
+.btn-brand {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #225A32;
+    --bs-btn-border-color: #225A32;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #1B4828;
+    --bs-btn-hover-border-color: #1B4828;
+    --bs-btn-active-bg: #163B21;
+    --bs-btn-disabled-bg: #225A32;
+    --bs-btn-disabled-border-color: #225A32;
+    font-weight: 600;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+    font-family: "Fraunces", Georgia, serif;
+}
+
+.card {
+    --bs-card-bg: #FDFAF5;
+    --bs-card-border-color: #E5DCCD;
+}
+
+.form-control {
+    background-color: #FFFDF9;
+    border-color: #E5DCCD;
+}
+
+.form-control:focus {
+    background-color: #FFFDF9;
+    border-color: #225A32;
+    box-shadow: 0 0 0 0.2rem rgba(34, 90, 50, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #5c5046;
+}
+
+a {
+    color: #225A32;
+}

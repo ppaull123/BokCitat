@@ -1,0 +1,42 @@
+<!-- Rubrikrad (samma upplägg som boklistan) -->
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 pb-3 mb-4 border-bottom">
+  <div>
+    <p class="text-uppercase small mb-1 collections">Samlingen</p>
+    <h1 class="mb-0">Mina citat</h1>
+  </div>
+  <a routerLink="/quotes/new" class="btn btn-brand align-self-start align-self-sm-auto">
+    <i class="fa-solid fa-plus me-1"></i>Lägg till citat
+  </a>
+</div>
+
+@if (isLoading()) {
+  <p class="text-secondary">Laddar citat...</p>
+} @else if (errorMessage()) {
+  <p class="text-danger">{{ errorMessage() }}</p>
+} @else {
+  <div class="row g-3">
+    @for (quote of quotes(); track quote.id) {
+      <div class="col-12 col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body p-4 d-flex flex-column">
+            <i class="fa-solid fa-quote-left fs-4 mb-3 quote-icon"></i>
+            <blockquote class="quote-text mb-3">{{ quote.text }}</blockquote>
+            <p class="small text-secondary mb-3 mt-auto">— {{ quote.author }}</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/quotes', quote.id, 'edit']">
+                <i class="fa-solid fa-pen me-1"></i>Redigera
+              </a>
+              <button class="btn btn-danger btn-sm" (click)="deleteQuote(quote.id)">
+                <i class="fa-solid fa-trash me-1"></i>Radera
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <p class="text-secondary text-center py-5">Inga citat ännu. Lägg till ditt första!</p>
+      </div>
+    }
+  </div>
+}
