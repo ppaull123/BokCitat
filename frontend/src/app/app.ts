@@ -1,6 +1,8 @@
 import { Component, inject, signal, effect } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './services/auth.service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +13,7 @@ import { AuthService } from './services/auth.service';
 export class App {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private http = inject(HttpClient);
 
   isMenuOpen = signal(false);
 
@@ -41,6 +44,7 @@ export class App {
   }
 
   constructor() {
+    this.http.get(`${environment.apiUrl}/api/health`).subscribe({error: () => {} });
     effect(() => {
       document.documentElement.setAttribute('data-bs-theme', this.theme());
       localStorage.setItem('theme', this.theme());
@@ -50,4 +54,6 @@ export class App {
   toggleTheme(): void {
     this.theme.set(this.theme() === 'light' ? 'dark' : 'light');
   }
+
+  
 }
