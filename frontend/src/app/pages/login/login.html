@@ -29,8 +29,19 @@
             </p>
             }
 
-            <button type="submit" class="btn btn-brand w-100">
-                <i class="fa-solid fa-sm fa-arrow-right-to-bracket pe-2"></i>Logga in</button>
+            <button type="submit" class="btn btn-brand w-100" [disabled]="isLoading()">
+                @if (isLoading()) {
+                <span class="spinner-border spinner-border-sm me-2"></span>Loggar in...
+                } @else {
+                <i class="fa-solid fa-sm fa-arrow-right-to-bracket pe-2"></i>Logga in
+                }
+            </button>
+
+            @if (isSlow()) {
+            <p class="small text-body-secondary text-center mt-3 mb-0">
+                Servern vaknar ur viloläge. Det kan ta upp till ett par minuter, vänta kvar.
+            </p>
+            }
         </form>
 
     </div>

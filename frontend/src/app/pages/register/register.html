@@ -36,9 +36,19 @@
             </p>
             }
 
-            <button type="submit" class="btn btn-brand w-100">
+            <button type="submit" class="btn btn-brand w-100" [disabled]="isLoading()">
+                @if (isLoading()) {
+                <span class="spinner-border spinner-border-sm me-2"></span>Registrerar konto...
+                } @else {
                 <i class="fa-solid fa-user-plus fa-sm pe-2"></i> Registrera dig
+                }
             </button>
+
+            @if (isSlow()) {
+            <p class="small text-body-secondary text-center mt-3 mb-0">
+                Servern vaknar ur viloläge. Det kan ta upp till ett par minuter, vänta kvar.
+            </p>
+            }
         </form>
 
     </div>

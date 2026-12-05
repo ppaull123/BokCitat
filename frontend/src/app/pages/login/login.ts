@@ -21,6 +21,15 @@ export class Login {
   });
 
   errorMessage = signal('');
+  isLoading = signal(false);
+  isSlow = signal(false);
+  private slowTimer?: ReturnType<typeof setTimeout>;
+
+  private stopLoading(): void {
+    clearTimeout(this.slowTimer);
+    this.isLoading.set(false);
+    this.isSlow.set(false);
+  }
 
   onSubmit(): void {
     if (this.form.invalid) {
@@ -30,12 +39,22 @@ export class Login {
 
     const { username, password } = this.form.getRawValue();
 
+    this.errorMessage.set('');
+    this.isLoading.set(true);
+    this.slowTimer = setTimeout(() => this.isSlow.set(true), 4000);
+
     this.authService.login(username, password).subscribe({
       next: () => {
+        this.stopLoading();
         this.router.navigate(['/']);
       },
-      error: () => {
-        this.errorMessage.set('Ogiltigt användarnamn eller lösenord. Vänligen försök igen.');
+      error: (err) => {
+        this.stopLoading();
+        if (err.status === 401) {
+          this.errorMessage.set('Ogiltigt användarnamn eller lösenord. Vänligen försök igen.');
+        } else {
+          this.errorMessage.set('Kunde inte nå servern. Vänligen försök igen om en stund.');
+        }
       }
     });
   }
